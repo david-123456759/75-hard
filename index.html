@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75 Hard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--surf:#f9f9f7;--bord:#e8e6e1;--txt:#1a1a1a;--muted:#9a9a9a;--sub:#555;--grn:#2d6a4f;--grnb:#52b788;--grnbg:#f0faf4;--red:#c0392b;--redbg:#fdf2f1;--amb:#92681a;--ambbg:#fdf8ef}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;min-height:100vh;padding:44px 24px 100px}
+.w{max-width:780px;margin:0 auto}
+
+/* HEADER */
+header{padding-bottom:24px;margin-bottom:32px;border-bottom:1px solid var(--bord)}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+h1{font-size:clamp(1.4rem,3.5vw,1.8rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.hsub{font-size:.72rem;color:var(--muted);margin-top:4px}
+.snum{font-size:2.2rem;font-weight:300;letter-spacing:-.04em;text-align:right;line-height:1}
+.slbl{font-size:.65rem;color:var(--muted);text-align:right;margin-top:2px}
+.barw{margin-top:20px;background:var(--bord);height:2px;border-radius:1px;overflow:hidden}
+.barf{height:100%;background:var(--txt);transition:width .5s}
+
+.sec{font-size:.63rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+
+/* PROTOCOL RULES — compact */
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:36px}
+.rule{background:var(--surf);border:1px solid var(--bord);border-radius:7px;padding:11px 13px;display:flex;align-items:flex-start;gap:9px}
+.ri{font-size:.85rem;flex-shrink:0;margin-top:1px}
+.rule-body{}
+.rn{font-size:.68rem;font-weight:600;margin-bottom:2px;color:var(--txt)}
+.rd{font-size:.65rem;color:var(--muted);line-height:1.5}
+
+/* TIME WELL SECTION */
+.timesec{border:1px solid var(--bord);border-radius:10px;overflow:hidden;margin-bottom:36px}
+.timesec-head{padding:16px 20px;border-bottom:1px solid var(--bord);display:flex;align-items:center;gap:10px}
+.timesec-head-icon{font-size:1rem}
+.timesec-head-text{}
+.timesec-title{font-size:.78rem;font-weight:600;color:var(--txt)}
+.timesec-sub{font-size:.68rem;color:var(--muted);margin-top:2px}
+.timesec-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(max-width:520px){.timesec-body{grid-template-columns:1fr}}
+.timepillar{padding:16px 20px}
+.timepillar:first-child{border-right:1px solid var(--bord)}
+@media(max-width:520px){.timepillar:first-child{border-right:none;border-bottom:1px solid var(--bord)}}
+.pillar-label{font-size:.6rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.pillar-title{font-size:.78rem;font-weight:600;color:var(--txt);margin-bottom:5px}
+.pillar-desc{font-size:.7rem;color:var(--sub);line-height:1.6;margin-bottom:10px}
+.pillar-tools{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{display:inline-block;padding:3px 9px;background:var(--surf);border:1px solid var(--bord);border-radius:20px;font-size:.63rem;color:var(--sub);font-weight:500}
+.timesec-footer{padding:12px 20px;background:var(--surf);border-top:1px solid var(--bord)}
+.timesec-footer-txt{font-size:.68rem;color:var(--muted);line-height:1.6}
+.timesec-footer-txt em{color:var(--txt);font-style:normal;font-weight:500}
+
+/* DAILY CARD */
+.card{background:var(--surf);border:1px solid var(--bord);border-radius:10px;padding:22px;margin-bottom:32px}
+.clbl{font-size:.63rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:460px){.grid{grid-template-columns:1fr}}
+.task{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border:1px solid var(--bord);border-radius:6px;cursor:pointer;transition:all .12s;user-select:none}
+.task:hover{border-color:#c8c8c4}
+.task.done{border-color:var(--grnb);background:var(--grnbg)}
+.chk{width:15px;height:15px;border:1.5px solid #d5d5d0;border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.55rem;transition:all .12s;color:transparent}
+.task.done .chk{background:var(--grn);border-color:var(--grn);color:#fff}
+.tname{font-size:.73rem;color:var(--sub)}
+.task.done .tname{color:var(--grn);font-weight:500}
+.lockbtn{margin-top:13px;width:100%;padding:11px;background:var(--txt);border:none;color:#fff;font-family:inherit;font-size:.74rem;font-weight:500;cursor:pointer;border-radius:6px;transition:background .18s}
+.lockbtn:hover:not(:disabled){background:#2a2a2a}
+.lockbtn:disabled{opacity:.22;cursor:not-allowed}
+
+/* CALENDAR */
+.cal{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-bottom:40px}
+@media(max-width:540px){.cal{grid-template-columns:repeat(10,1fr);gap:4px}}
+.dc{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:500;border:1px solid var(--bord);background:var(--surf);color:var(--muted)}
+.dc.today{border-color:var(--txt);color:var(--txt);background:#fff;box-shadow:0 0 0 1px var(--txt)}
+.dc.ok{background:var(--grnbg);border-color:var(--grnb);color:var(--grn)}
+.dc.part{background:var(--ambbg);border-color:#e0b84a;color:var(--amb)}
+.dc.miss{background:var(--redbg);border-color:#ebb8b4;color:var(--red)}
+.dc.fut{opacity:.18}
+
+hr{border:none;border-top:1px solid var(--bord);margin:32px 0}
+.ruletxt{font-size:.76rem;color:var(--muted);line-height:1.9;margin-bottom:24px}
+.ruletxt em{color:var(--txt);font-style:normal;font-weight:500}
+.danger{background:var(--redbg);border:1px solid #f2c4bf;border-radius:8px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.dlbl{font-size:.66rem;font-weight:600;color:var(--red);margin-bottom:2px}
+.ddesc{font-size:.68rem;color:var(--muted)}
+.rstbtn{padding:8px 15px;background:transparent;border:1.5px solid var(--red);color:var(--red);font-family:inherit;font-size:.68rem;font-weight:500;cursor:pointer;border-radius:6px;transition:all .18s;white-space:nowrap}
+.rstbtn:hover{background:var(--red);color:#fff}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(64px);background:var(--txt);color:#fff;padding:10px 20px;border-radius:6px;font-size:.72rem;font-weight:500;transition:transform .28s;pointer-events:none;z-index:99;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* CELEBRATION */
+.celebration{display:none;position:fixed;inset:0;background:rgba(255,255,255,.97);z-index:200;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px}
+.celebration.active{display:flex}
+.cel-num{font-size:clamp(5rem,18vw,10rem);font-weight:300;letter-spacing:-.05em;line-height:1;color:var(--txt)}
+.cel-title{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:600;letter-spacing:-.02em;margin-top:8px}
+.cel-sub{font-size:.88rem;color:var(--muted);margin-top:12px;max-width:380px;line-height:1.75}
+.cel-close{margin-top:32px;padding:11px 26px;background:var(--txt);color:#fff;border:none;font-family:inherit;font-size:.78rem;font-weight:500;cursor:pointer;border-radius:7px}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:199;overflow:hidden}
+.confetti-wrap span{position:absolute;top:-10px;width:8px;height:8px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<header>
+  <div class="hrow">
+    <div>
+      <h1>75 Hard</h1>
+      <div class="hsub">David's Protocol &mdash; No modifications. No excuses.</div>
+    </div>
+    <div>
+      <div class="snum" id="snum">0</div>
+      <div class="slbl">days complete</div>
+    </div>
+  </div>
+  <div class="barw"><div class="barf" id="bar" style="width:0%"></div></div>
+</header>
+
+<div class="sec">9 daily non-negotiables</div>
+<div class="rules">
+  <div class="rule"><div class="ri">&#x1F305;</div><div class="rule-body"><div class="rn">Wake before 7am</div><div class="rd">Out of bed, not just awake.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F4D3;</div><div class="rule-body"><div class="rn">Journal</div><div class="rd">Written, not typed in notes.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F957;</div><div class="rule-body"><div class="rn">Food Tracking</div><div class="rd">Every meal logged same day.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F9B5;</div><div class="rule-body"><div class="rn">Knee Rehab</div><div class="rd">Full session daily. April tennis.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F3C3;</div><div class="rule-body"><div class="rn">Close Apple Rings</div><div class="rd">Move, Exercise, Stand. Rehab counts.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F4DA;</div><div class="rule-body"><div class="rn">Read</div><div class="rd">10+ pages of a book. No articles.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F1EA;&#x1F1F8;</div><div class="rule-body"><div class="rn">Spanish</div><div class="rd">One full Pimsleur lesson.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F4F5;</div><div class="rule-body"><div class="rn">Digital Detox</div><div class="rd">Logged out of YouTube, Instagram, Reddit, podcasts.</div></div></div>
+  <div class="rule"><div class="ri">&#x1F377;</div><div class="rule-body"><div class="rn">No Solo Junk/Alcohol</div><div class="rd">You'll know it. Social exceptions apply.</div></div></div>
+</div>
+
+<hr>
+
+<div class="sec">Using your time well</div>
+<div class="timesec">
+  <div class="timesec-head">
+    <div class="timesec-head-icon">&#x23F3;</div>
+    <div class="timesec-head-text">
+      <div class="timesec-title">The hours you're reclaiming aren't for more consumption.</div>
+      <div class="timesec-sub">Two things worth building slowly, intentionally, over 75 days.</div>
+    </div>
+  </div>
+  <div class="timesec-body">
+    <div class="timepillar">
+      <div class="pillar-label">Intellectual identity</div>
+      <div class="pillar-title">Build genuine ideas, not just notes.</div>
+      <div class="pillar-desc">Read widely, capture what strikes you properly &mdash; linked, not buried. Periodically synthesise. Publish when you actually have something to say. Quality over cadence.</div>
+      <div class="pillar-tools">
+        <span class="ptag">&#x1F4CC; Obsidian</span>
+        <span class="ptag">&#x270D;&#xFE0F; Blog posts</span>
+        <span class="ptag">&#x1F4AC; LinkedIn</span>
+      </div>
+    </div>
+    <div class="timepillar">
+      <div class="pillar-label">Network depth</div>
+      <div class="pillar-title">Be the person who connects people well.</div>
+      <div class="pillar-desc">Stay warm with people before you need anything. Log context on what people are working on. Ask weekly: who should I connect to whom? A warm intro at the right moment is worth more than a hundred cold messages.</div>
+      <div class="pillar-tools">
+        <span class="ptag">&#x1F4DE; Regular calls</span>
+        <span class="ptag">&#x1F9EC; Clay / Folk</span>
+        <span class="ptag">&#x1F91D; Introductions</span>
+      </div>
+    </div>
+  </div>
+  <div class="timesec-footer">
+    <div class="timesec-footer-txt">Neither of these is a daily checkbox. They require <em>quality of attention</em>, not optimised output. Socialise in person. Play music. Write. These are what the freed hours are for.</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="clbl" id="clbl">Day 1 of 75 &mdash; Log your tasks</div>
+  <div class="grid" id="taskgrid"></div>
+  <button class="lockbtn" id="lockbtn" onclick="completeDay()">Mark Day Complete</button>
+</div>
+
+<div class="sec">75-day calendar</div>
+<div class="cal" id="cal"></div>
+
+<hr>
+<div class="sec">The rule</div>
+<div class="ruletxt">Miss <em>any single task</em> on any day &mdash; restart from Day 1.<br>No partial credit. No &ldquo;I&rsquo;ll do double tomorrow.&rdquo;<br>75 consecutive perfect days. That&rsquo;s the only target.</div>
+
+<div class="danger">
+  <div>
+    <div class="dlbl">Missed a day?</div>
+    <div class="ddesc">Reset to Day 1. This is the protocol.</div>
+  </div>
+  <button class="rstbtn" onclick="doReset()">Restart from Day 1</button>
+</div>
+
+</div>
+
+<div class="confetti-wrap" id="confetti"></div>
+<div class="celebration" id="celebration">
+  <div class="cel-num">75</div>
+  <div class="cel-title">You did it.</div>
+  <div class="cel-sub">75 days. No exceptions, no excuses. Every non-negotiable, every single day. That&rsquo;s not discipline &mdash; that&rsquo;s character.</div>
+  <button class="cel-close" onclick="closeCelebration()">Close</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var TASKS=[
+  {id:"wake",label:"&#x1F305; Wake before 7am"},
+  {id:"journal",label:"&#x1F4D3; Journal"},
+  {id:"food",label:"&#x1F957; Food Tracking"},
+  {id:"rehab",label:"&#x1F9B5; Knee Rehab"},
+  {id:"rings",label:"&#x1F3C3; Close Rings"},
+  {id:"read",label:"&#x1F4DA; Read (10+ pages)"},
+  {id:"spanish",label:"&#x1F1EA;&#x1F1F8; Pimsleur"},
+  {id:"detox",label:"&#x1F4F5; Digital Detox"},
+  {id:"nojunk",label:"&#x1F377; No Solo Junk/Alcohol"}
+];
+var KEY="75h_david_v7";
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return{s:new Date().toDateString(),d:{},celebrated:false};}
+function save(x){try{localStorage.setItem(KEY,JSON.stringify(x));}catch(e){}}
+var S=load();
+function dayIdx(){return Math.min(Math.max(Math.floor((new Date()-new Date(S.s))/86400000),0),74);}
+function todayKey(){return new Date().toDateString();}
+function calcStreak(){
+  var c=0,st=new Date(S.s),idx=dayIdx();
+  for(var i=0;i<=idx;i++){var d=new Date(st);d.setDate(d.getDate()+i);if(S.d[d.toDateString()]&&S.d[d.toDateString()].ok)c++;else if(i<idx)c=0;}
+  return c;
+}
+function render(){
+  var idx=dayIdx(),num=idx+1,key=todayKey();
+  var td=S.d[key]||{ch:{},ok:false};
+  document.getElementById("snum").textContent=calcStreak();
+  document.getElementById("bar").style.width=(num/75*100)+"%";
+  document.getElementById("clbl").innerHTML="Day "+num+" of 75 &mdash; "+(td.ok?"&#x2713; Complete":"Log your tasks");
+  var g=document.getElementById("taskgrid");g.innerHTML="";
+  TASKS.forEach(function(t){
+    var done=td.ch[t.id]||false;
+    var el=document.createElement("div");
+    el.className="task"+(done?" done":"");
+    if(!td.ok){(function(tid){el.onclick=function(){toggle(tid);};})(t.id);}
+    else{el.style.pointerEvents="none";}
+    el.innerHTML='<div class="chk">'+(done?"&#x2713;":"")+'</div><div class="tname">'+t.label+"</div>";
+    g.appendChild(el);
+  });
+  var all=TASKS.every(function(t){return td.ch[t.id];});
+  var b=document.getElementById("lockbtn");
+  b.disabled=!all||td.ok;
+  b.textContent=td.ok?"Day Locked In":"Mark Day Complete";
+  renderCal(idx);
+}
+function toggle(id){
+  var k=todayKey();
+  if(!S.d[k])S.d[k]={ch:{},ok:false};
+  S.d[k].ch[id]=!S.d[k].ch[id];
+  save(S);render();
+}
+function completeDay(){
+  var k=todayKey();
+  if(!S.d[k])S.d[k]={ch:{},ok:false};
+  S.d[k].ok=true;save(S);render();
+  var idx=dayIdx();
+  if(idx===74&&!S.celebrated){S.celebrated=true;save(S);setTimeout(showCelebration,400);}
+  else{toast("Day "+(idx+1)+" locked in");}
+}
+function renderCal(ci){
+  var cal=document.getElementById("cal");cal.innerHTML="";
+  var st=new Date(S.s);
+  for(var i=0;i<75;i++){
+    var d=new Date(st);d.setDate(d.getDate()+i);
+    var data=S.d[d.toDateString()];
+    var el=document.createElement("div");el.className="dc";el.textContent=i+1;
+    if(i>ci)el.classList.add("fut");
+    else if(i===ci)el.classList.add("today");
+    else if(data&&data.ok)el.classList.add("ok");
+    else if(data&&Object.keys(data.ch||{}).length)el.classList.add("part");
+    else el.classList.add("miss");
+    cal.appendChild(el);
+  }
+}
+function doReset(){
+  if(confirm("Reset to Day 1? This cannot be undone.")){
+    S={s:new Date().toDateString(),d:{},celebrated:false};save(S);render();toast("Reset. Day 1 starts now.");
+  }
+}
+function showCelebration(){
+  spawnConfetti();
+  document.getElementById("celebration").classList.add("active");
+}
+function closeCelebration(){
+  document.getElementById("celebration").classList.remove("active");
+  document.getElementById("confetti").innerHTML="";
+}
+function spawnConfetti(){
+  var wrap=document.getElementById("confetti");wrap.innerHTML="";
+  var colors=["#52b788","#2d6a4f","#c8a96e","#e0b84a","#c0392b","#3a86ff","#1a1a1a","#f4a261"];
+  for(var i=0;i<120;i++){
+    (function(){
+      var el=document.createElement("span");
+      var color=colors[Math.floor(Math.random()*colors.length)];
+      el.style.cssText="left:"+Math.random()*100+"%;background:"+color+";width:"+(6+Math.random()*8)+"px;height:"+(6+Math.random()*8)+"px;animation-duration:"+(2.5+Math.random()*2)+"s;animation-delay:"+Math.random()*2.5+"s;border-radius:"+(Math.random()>.5?"50%":"2px");
+      wrap.appendChild(el);
+    })();
+  }
+}
+function toast(m){
+  var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2600);
+}
+render();
+if(dayIdx()===74&&S.d[todayKey()]&&S.d[todayKey()].ok&&!S.celebrated){S.celebrated=true;save(S);setTimeout(showCelebration,600);}
+</script>
+</body>
+</html>
